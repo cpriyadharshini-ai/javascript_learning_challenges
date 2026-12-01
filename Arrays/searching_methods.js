@@ -1,3 +1,4 @@
+const prompt = require('prompt-sync')();
 //  Challenge 01 – find()
 const products = [
     { name: "Laptop", price: 55000 },
@@ -67,3 +68,83 @@ function find_name(employees){
 }
 const find_employee_name=employees.findIndex(find_name);
 console.log(find_employee_name);
+
+// Challenge 03: indexOf()
+console.log("Using indexOf() method");
+const skills = [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React",
+    "Node.js",
+    "JavaScript",
+    "MongoDB",
+    "Python"
+];
+
+// Find the index of "JavaScript".
+const index_of_js=skills.indexOf("JavaScript");
+console.log(index_of_js);
+
+
+// Find the index of "MongoDB".
+console.log(skills.indexOf("MongoDB"));
+
+
+// Find the index of "Angular" (not available in the array).
+console.log(skills.indexOf("Angular"));
+
+
+// Find the index of the second occurrence of "JavaScript" using fromIndex.
+console.log(skills.indexOf("JavaScript", index_of_js+1));
+
+
+// Find the index of "Python" starting the search from index 3.
+console.log(skills.indexOf("Python",3));
+
+// Bonus challenge
+let skill=prompt("Enter skill name: ");
+const skill_name=skills.indexOf(skill);
+if(skill_name!==-1){
+    console.log(`Skill found at index ${skill_name}`);
+}
+else{
+    console.log("Skill not found");
+}
+
+// Challenge 04: includes()
+const skills_list = [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React",
+    "Node.js",
+    "JavaScript",
+    "MongoDB",
+    "Python"
+];
+// Task 1: Check whether "JavaScript" exists.
+console.log(skills_list.includes("JavaScript"));
+
+// Task 2: Check whether "Angular" exists.
+console.log(skills_list.includes("Angular"));
+
+// Task 3: Check whether "Python" exists, starting the search from index 4.
+console.log(skills_list.includes("Python",4));
+
+// Task 4: Ask the user to enter a skill using prompt() and check whether that skill exists.
+const ski_name=prompt("Enter the skill name: ");
+if(ski_name){
+    console.log(skills_list.includes(ski_name));
+}
+else{
+    console.log("Not found");
+}
+
+// Task 5 – Bonus: Write a function checkSkill(skill) that returns "Skill Available" or "Skill Not Available".
+function checkSkill(skill){
+    const find_skill=skills_list.includes(skill);
+    return find_skill;
+}
+const target_skill=prompt("Enter the skill name: ");
+console.log(checkSkill(target_skill));
