@@ -231,3 +231,35 @@ const updated_marks=students_details.map(student=>({
     marks: student.marks+5
 }));
 console.log(updated_marks);
+
+// Employee Management
+const employees_details = [
+    { id: 101, name: "Arun", salary: 25000, department: "CSE" },
+    { id: 102, name: "Priya", salary: 45000, department: "AIML" },
+    { id: 103, name: "Kavin", salary: 18000, department: "IT" },
+    { id: 104, name: "Divya", salary: 55000, department: "AIML" },
+    { id: 105, name: "Rahul", salary: 30000, department: "CSE" }
+];
+// Create a new array containing employee names with their salaries.
+let employee_name_salary=employees_details.map(employee=>`${employee.name} and their salary ${employee.salary}`);
+console.log(employee_name_salary);
+// Increase every employee's salary by 10% and return updated employee objects.
+const update_salary=employees_details.map(employee=>({
+    ...employee,
+    salary:employee.salary*1.10
+}));
+console.log(update_salary);
+// Create a new array containing employee names in uppercase and their department.
+let uppercase_employeename=employees_details.map(employee=>`${employee.name.toUpperCase()} and the department is ${employee.department}`);
+console.log(uppercase_employeename);
+// Give employees with salaries above ₹30,000 a "Senior" label; others get "Junior". Return objects with name and label.
+let label=employees_details.map(employee=>{
+    return {
+        name: employee.name,
+        label: employee.salary>30000?'Senior':'Junior'
+    };
+});
+console.log(label);
+// Create a new array containing employee details in this format: "PRIYA works in AIML and earns ₹45000".
+const format_detail=employees_details.map(employee=>`${employee.name.toUpperCase()} works in ${employee.department} and earns ₹${employee.salary}`);
+console.log(format_detail);
