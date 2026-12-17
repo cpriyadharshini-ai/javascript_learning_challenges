@@ -1,10 +1,10 @@
 // 1. Select the heading.
 const heading=document.querySelector("#heading");
 // 2. Select the button.
-const btn=document.querySelector("#changeBtn");
+const changeBtn=document.querySelector("#changeBtn");
 // 3. Add a "click" event using addEventListener().
 // 4. When the button is clicked, change the heading to "I Learned Click Events!".
-btn.addEventListener("click", function(){
+changeBtn.addEventListener("click", function(){
     heading.textContent="I Learned Click Events!";
 });
 
@@ -87,4 +87,107 @@ form.addEventListener("submit", function(event){
 // 6. On reset, display "Form has been reset!".
 form.addEventListener("reset", function(){
     message1.textContent="Form has been reset!";
+});
+
+// 1. Select the button and heading.
+const myBtn=document.querySelector("#myBtn");
+const output=document.querySelector("#output");
+// 2. Add a click event to the button.
+// 3. Display the event type inside the heading using event.type.
+// 4. Display the clicked element's ID in the console using event.target.id.
+myBtn.addEventListener("click", function(event){
+    output.textContent=event.type;
+    console.log(event.target.id);
+});
+
+/*Create an input field and display these two values in the console:
+1. event.target
+2. event.target.value
+Use an input event.*/
+const myInput=document.querySelector("#myInput");
+myInput.addEventListener("input", function(event){
+    console.log(event.target);
+    console.log(event.target.value);
+});
+
+/*1. Select all three elements.
+2. Attach a click event to each element.
+3. Print these messages:
+   - "Outer Div"
+   - "Inner Div"
+   - "Button Clicked"*/
+const btn=document.querySelector("#btn");
+const inner=document.querySelector("#inner");
+const outer=document.querySelector("#outer");
+btn.addEventListener("click", function(){
+    console.log("Button Clicked");
+});
+inner.addEventListener("click", function(){
+    console.log("Inner Div");
+});
+outer.addEventListener("click", function(){
+    console.log("Outer Div");
+});
+
+const outer1=document.querySelector("#outer1");
+const inner1=document.querySelector("#inner1");
+const btn1=document.querySelector("#btn1");
+const btn2=document.querySelector("#btn2");
+// 1. Add a capturing event listener to outer. Print "Outer Capturing".
+outer1.addEventListener("click", function(){
+    console.log("Outer Capturing");
+},true);
+// 2. Add a bubbling event listener to inner. Print "Inner Bubbling".
+inner1.addEventListener("click", function(){
+    console.log("Inner Bubbling");
+});
+// 3. Add a click event listener to btn1. Print "Button Clicked".
+btn1.addEventListener("click", function(){
+    console.log("Button clicked");
+});
+// 5. Use event delegation on inner to handle both buttons. Print the clicked button's text.
+inner1.addEventListener("click", function(event){
+    if(event.target.tagName==="BUTTON"){
+        console.log(event.target.textContent);
+    }
+});
+// 4. Use stopPropagation() inside the btn1 event listener.
+btn1.addEventListener("click", function(event){
+    event.stopPropagation();
+    console.log("Button clicked");
+});
+
+// 1. Select the form.
+const studentForm=document.querySelector("#studentForm");
+// 2. Select both input fields.
+const studentname=document.querySelector("#studentname");
+const studentEmail=document.querySelector("#studentEmail");
+// 3. Add a submit event.
+// 4. Use event.preventDefault().
+// 5. Print the student's name and email in the console using .value.
+const studentIntern=document.querySelector("#studentIntern");
+const message2=document.querySelector("#message2");
+studentForm.addEventListener("submit", function(event){
+    event.preventDefault();
+    if(studentname.value.trim()==="" && studentEmail.value.trim()===""){
+        message2.textContent="Form not filled";
+    }
+    else if(studentname.value.trim()===""){
+        message2.textContent="Name is required";
+    }
+    else if(studentname.value.trim().length<3){
+        message2.textContent="Name must contain at least 3 characters"
+    }
+    else if(studentEmail.value.trim()===""){
+        message2.textContent="Email is required";
+    }
+    else if(!studentEmail.value.includes("@")){
+        message2.textContent="Email must contain @";
+    }
+    else if(Number(studentIntern.value)<=0){
+        message2.textContent="Salary must be greater than 0";
+    }
+    else{
+        message2.textContent="Form submitted successfully";
+    }
 });
