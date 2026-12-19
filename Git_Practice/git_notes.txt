@@ -1,0 +1,6 @@
+My Git Practice
+I have learned:
+1. Git installation
+2. Git configuration
+3. Git status
+4. Git log
